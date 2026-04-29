@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Étudiante – EIGSI Casablanca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+      color: #1a1a2e;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #6c63ff 0%, #48c6ef 100%);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(108,99,255,.35);
+    }
+    header .logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    header .logo span { color: #ffe082; }
+    header nav a {
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    header nav a:hover { color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #6c63ff 0%, #48c6ef 100%);
+      padding: 60px 40px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: #f0f4ff;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .avatar-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 5px solid #fff;
+      box-shadow: 0 8px 30px rgba(0,0,0,.25);
+      background: linear-gradient(135deg, #f9a8d4, #c084fc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: #fff;
+      font-weight: 700;
+    }
+    .online-dot {
+      position: absolute;
+      bottom: 8px; right: 8px;
+      width: 18px; height: 18px;
+      background: #4ade80;
+      border-radius: 50%;
+      border: 3px solid #fff;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .hero p.subtitle {
+      color: rgba(255,255,255,.85);
+      font-size: .95rem;
+      margin-bottom: 20px;
+    }
+    .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .hero-tags .tag {
+      background: rgba(255,255,255,.2);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ── MAIN GRID ── */
+    .main {
+      max-width: 1100px;
+      margin: -20px auto 60px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 24px rgba(108,99,255,.1);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(108,99,255,.18); }
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #6c63ff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2 .icon {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, #6c63ff, #48c6ef);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem;
+    }
+
+    /* Info list */
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f4ff;
+      font-size: .88rem;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list .label { color: #888; min-width: 110px; font-weight: 500; }
+    .info-list .value { color: #1a1a2e; font-weight: 600; }
+
+    /* Skills */
+    .skill-item { margin-bottom: 16px; }
+    .skill-item .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .skill-bar {
+      height: 8px;
+      background: #e8eaf6;
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    .skill-bar .fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #6c63ff, #48c6ef);
+      transition: width 1s ease;
+    }
+
+    /* Modules */
+    .module-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .module-card {
+      border-radius: 14px;
+      padding: 16px;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .module-card .note {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .mod-blue   { background: #eef2ff; color: #4f46e5; }
+    .mod-green  { background: #ecfdf5; color: #059669; }
+    .mod-purple { background: #faf5ff; color: #7c3aed; }
+    .mod-orange { background: #fff7ed; color: #c2410c; }
+    .mod-pink   { background: #fdf2f8; color: #be185d; }
+    .mod-teal   { background: #f0fdfa; color: #0f766e; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 6px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #6c63ff, #48c6ef);
+      border-radius: 2px;
+    }
+    .tl-item { position: relative; margin-bottom: 22px; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -21px; top: 5px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c63ff, #48c6ef);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 3px rgba(108,99,255,.2);
+    }
+    .tl-item .year {
+      font-size: .75rem;
+      font-weight: 700;
+      color: #6c63ff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .tl-item .title { font-size: .9rem; font-weight: 700; color: #1a1a2e; }
+    .tl-item .desc { font-size: .8rem; color: #666; margin-top: 2px; }
+
+    /* Projects */
+    .project-list .project {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f4ff;
+    }
+    .project-list .project:last-child { border-bottom: none; }
+    .project-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .project-info .p-name { font-size: .88rem; font-weight: 700; }
+    .project-info .p-desc { font-size: .78rem; color: #888; margin-top: 2px; }
+    .project-info .p-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .p-tag {
+      background: #eef2ff;
+      color: #4f46e5;
+      font-size: .7rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 50px;
+    }
+
+    /* Contact buttons */
+    .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .btn {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+    .btn-primary {
+      background: linear-gradient(135deg, #6c63ff, #48c6ef);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #f0f4ff;
+      color: #6c63ff;
+    }
+
+    /* Stat chips */
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-chip {
+      flex: 1;
+      background: linear-gradient(135deg, #6c63ff 0%, #48c6ef 100%);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      color: #fff;
+    }
+    .stat-chip .num { font-size: 1.5rem; font-weight: 800; }
+    .stat-chip .lbl { font-size: .7rem; font-weight: 500; opacity: .85; }
+
+    @media (max-width: 768px) {
+      .main { grid-template-columns: 1fr; }
+      header nav { display: none; }
+      .module-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">EIGSI <span>Casablanca</span></div>
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#">Étudiants</a>
+    <a href="#">Filières</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🎓 École d'Ingénieurs · Casablanca</div>
+  <div class="avatar-wrap">
+    <div class="avatar">S</div>
+    <div class="online-dot"></div>
+  </div>
+  <h1>Salma Benhaddou</h1>
+  <p class="subtitle">3ème année · Génie Informatique & Systèmes Embarqués</p>
+  <div class="hero-tags">
+    <span class="tag">🏫 EIGSI Casablanca</span>
+    <span class="tag">💻 Développement logiciel</span>
+    <span class="tag">🤖 IA & Machine Learning</span>
+    <span class="tag">📍 Casablanca, Maroc</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- LEFT COLUMN -->
+  <div style="display:flex; flex-direction:column; gap:24px;">
+
+    <!-- Infos personnelles -->
+    <div class="card">
+      <h2><span class="icon">👩</span> Informations</h2>
+      <ul class="info-list">
+        <li><span class="label">Nom complet</span><span class="value">Salma Benhaddou</span></li>
+        <li><span class="label">Numéro étudiant</span><span class="value">EIGSI-2023-0142</span></li>
+        <li><span class="label">Filière</span><span class="value">Génie Informatique</span></li>
+        <li><span class="label">Année</span><span class="value">3ème année (Bac+3)</span></li>
+        <li><span class="label">Promotion</span><span class="value">Promo 2026</span></li>
+        <li><span class="label">Email</span><span class="value">s.benhaddou@eigsi.ma</span></li>
+        <li><span class="label">Statut</span><span class="value" style="color:#4ade80;">● Actif</span></li>
+      </ul>
+    </div>
+
+    <!-- Compétences techniques -->
+    <div class="card">
+      <h2><span class="icon">⚙️</span> Compétences</h2>
+      <div class="skill-item">
+        <div class="skill-header"><span>Python / Machine Learning</span><span>88%</span></div>
+        <div class="skill-bar"><div class="fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Java / Spring Boot</span><span>75%</span></div>
+        <div class="skill-bar"><div class="fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Web (React / HTML / CSS)</span><span>82%</span></div>
+        <div class="skill-bar"><div class="fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>C / Systèmes embarqués</span><span>70%</span></div>
+        <div class="skill-bar"><div class="fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Réseaux & Sécurité</span><span>65%</span></div>
+        <div class="skill-bar"><div class="fill" style="width:65%"></div></div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="card">
+      <h2><span class="icon">📬</span> Contact</h2>
+      <div class="btn-row">
+        <button class="btn btn-primary">✉️ Envoyer un email</button>
+        <button class="btn btn-secondary">🔗 LinkedIn</button>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn btn-secondary" style="flex:1;">📄 Voir CV</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div style="display:flex; flex-direction:column; gap:24px;">
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-chip">
+        <div class="num">15.8</div>
+        <div class="lbl">Moyenne générale / 20</div>
+      </div>
+      <div class="stat-chip">
+        <div class="num">3</div>
+        <div class="lbl">Années à l'EIGSI</div>
+      </div>
+      <div class="stat-chip">
+        <div class="num">4</div>
+        <div class="lbl">Projets réalisés</div>
+      </div>
+      <div class="stat-chip">
+        <div class="num">Top 5%</div>
+        <div class="lbl">Classement promo</div>
+      </div>
+    </div>
+
+    <!-- Notes par module -->
+    <div class="card">
+      <h2><span class="icon">📊</span> Notes par module – Semestre 5</h2>
+      <div class="module-grid">
+        <div class="module-card mod-blue">
+          <div class="note">17/20</div>
+          Algorithmique avancée
+        </div>
+        <div class="module-card mod-green">
+          <div class="note">16.5/20</div>
+          Bases de données
+        </div>
+        <div class="module-card mod-purple">
+          <div class="note">15/20</div>
+          Intelligence Artificielle
+        </div>
+        <div class="module-card mod-orange">
+          <div class="note">14/20</div>
+          Réseaux & Protocoles
+        </div>
+        <div class="module-card mod-pink">
+          <div class="note">18/20</div>
+          Projet de fin de semestre
+        </div>
+        <div class="module-card mod-teal">
+          <div class="note">15.5/20</div>
+          Systèmes d'exploitation
+        </div>
+      </div>
+    </div>
+
+    <!-- Parcours -->
+    <div class="card">
+      <h2><span class="icon">🗺️</span> Parcours académique</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="year">2023 – Présent</div>
+          <div class="title">EIGSI Casablanca</div>
+          <div class="desc">Cycle ingénieur · Génie Informatique & Systèmes Embarqués</div>
+        </div>
+        <div class="tl-item">
+          <div class="year">2022 – 2023</div>
+          <div class="title">Classes Préparatoires – CPGE</div>
+          <div class="desc">Filière MP (Mathématiques-Physique) · Lycée Ibn Ghazi, Casablanca</div>
+        </div>
+        <div class="tl-item">
+          <div class="year">2021 – 2022</div>
+          <div class="title">Baccalauréat Sciences Mathématiques B</div>
+          <div class="desc">Mention Très Bien · Casablanca</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projets -->
+    <div class="card">
+      <h2><span class="icon">🚀</span> Projets réalisés</h2>
+      <div class="project-list">
+        <div class="project">
+          <div class="project-icon" style="background:#eef2ff;">🤖</div>
+          <div class="project-info">
+            <div class="p-name">Détection de fraude bancaire par ML</div>
+            <div class="p-desc">Modèle de classification avec Random Forest – précision 94%</div>
+            <div class="p-tags">
+              <span class="p-tag">Python</span>
+              <span class="p-tag">Scikit-learn</span>
+              <span class="p-tag">Pandas</span>
+            </div>
+          </div>
+        </div>
+        <div class="project">
+          <div class="project-icon" style="background:#ecfdf5;">🌿</div>
+          <div class="project-info">
+            <div class="p-name">Application gestion de serre intelligente</div>
+            <div class="p-desc">Système embarqué avec capteurs IoT, dashboard React</div>
+            <div class="p-tags">
+              <span class="p-tag">Arduino</span>
+              <span class="p-tag">React</span>
+              <span class="p-tag">Node.js</span>
+            </div>
+          </div>
+        </div>
+        <div class="project">
+          <div class="project-icon" style="background:#faf5ff;">📱</div>
+          <div class="project-info">
+            <div class="p-name">Plateforme e-learning EIGSI</div>
+            <div class="p-desc">Application web pour suivi pédagogique des étudiants</div>
+            <div class="p-tags">
+              <span class="p-tag">Spring Boot</span>
+              <span class="p-tag">React</span>
+              <span class="p-tag">MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
